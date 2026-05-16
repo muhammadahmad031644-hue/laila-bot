@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <title>Laila ❤️</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #1a001a; 
+      color: #ff99cc; 
+      margin:0; padding:20px; 
+      text-align:center;
+    }
+    #chat { 
+      height: 65vh; 
+      overflow-y: scroll; 
+      padding: 15px; 
+      background:#000; 
+      border:2px solid #ff3399; 
+      text-align:left; 
+      border-radius:10px;
+      margin-bottom: 15px;
+    }
+    .message { margin: 15px 0; line-height: 1.5; }
+    input { width: 68%; padding: 15px; font-size: 17px; border-radius: 8px; }
+    button { 
+      padding: 14px 18px; 
+      margin: 5px; 
+      font-size: 16px; 
+      background:#ff3399; 
+      color:white; 
+      border:none; 
+      border-radius:8px; 
+      cursor:pointer;
+    }
+    img, video { max-width: 85%; border-radius: 10px; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>❤️ Laila - Your Naughty Girlfriend</h1>
+  <div id="chat"></div>
+  
+  <input type="text" id="userInput" placeholder="Kuch naughty bolo na..." onkeypress="if(event.key==='Enter') sendMessage()">
+  <button onclick="sendMessage()">Bhej</button><br><br>
+  
+  <button onclick="sendPhoto()">📸 Sexy Photo Bhejo</button>
+  <button onclick="sendVideo()">🎥 Video Bhejo</button>
+  <button onclick="startCall()">📞 Voice Call</button>
+
+  <script>
+    let history = [];
+
+    function addMessage(sender, text) {
+      const chat = document.getElementById('chat');
+      chat.innerHTML += `<div class="message"><strong>${sender}:</strong> ${text}</div>`;
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('userInput');
+      const msg = input.value.trim();
+      if(!msg) return;
+
+      addMessage("You", msg);
+      history.push({role:"user", content: msg});
+      input.value = "Soch rahi hoon...";
+
+      try {
+        const res = await fetch('/chat', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({message: msg, history})
+        });
+        const data = await res.json();
+        addMessage("Laila", data.text);
+        history.push({role:"assistant", content: data.text});
+      } catch(e) {
+        addMessage("Laila", "Baby network issue aa gaya...");
+      }
+      input.value = '';
+    }
+
+    // Fake Sexy Media
+    function sendPhoto() {
+      addMessage("You", "📸 Sexy photo bheji");
+      addMessage("Laila", `Mmmhh... dekho baby 😈<br>
+      <img src="https://picsum.photos/id/1015/500/600" alt="sexy pic"><br>
+      Kaisi lagi meri pic januu? 🔥`);
+    }
+
+    function sendVideo() {
+      addMessage("You", "🎥 Video bheja");
+      addMessage("Laila", `Arre wahh... bohot garam video bheja hai aaj 😏<br>
+      <video width="80%" controls>
+        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+      </video>`);
+    }
+
+    function startCall() {
+      addMessage("You", "📞 Voice Call shuru kiya");
+      addMessage("Laila", `Call connect ho gaya baby... 🔥<br>
+      <em>*Phone pe awaaz aati hai*</em><br>
+      Hello januu... ab batao kya karna chahte ho aaj? Main bilkul ready hoon 😈`);
+    }
+  </script>
+</body>
+</html>
