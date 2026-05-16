@@ -1,0 +1,49 @@
+const express = require('express');
+const http = require('http');
+const { Server } = require('socket.io');
+const cors = require('cors');
+
+const app = express();
+app.use(cors());
+
+const server = http.createServer(app);
+const io = new Server(server, { 
+  cors: { origin: "*" }
+});
+
+io.on('connection', (socket) => {
+  console.log('User connected 💦');
+
+  socket.on('chat', (data) => {
+    const { message, character = 'mom' } = data;
+
+    let reply = "Mmmhh... ";
+
+    if (character === 'mom') {
+      reply += "Beta aa ja mummy ke paas... mummy ki chut bahut geeli ho rahi hai teri wajah se 😩💦 Zor se chod mujhe!";
+    } 
+    else if (character === 'sis') {
+      reply += "Bhai... meri tight behen ki chut mein apna mota lund daal do na... please fuck your sister hard 🔥";
+    } 
+    else if (character === 'daddy') {
+      reply += "Yes Daddy... main teri gandi randi hoon... jitna marzi pel do andar tak 💦 Use me rough!";
+    } 
+    else if (character === 'sub') {
+      reply += "Master please... main aapki personal fucktoy hoon... meri chut, gaand, muh sab aapka hai 🥵";
+    }
+
+    socket.emit('reply', { 
+      text: reply, 
+      character: character 
+    });
+  });
+});
+
+app.get('/', (req, res) => {
+  res.send('<h1 style="color:#ff1493">💦 Heavy Sex Chat Bot Running Successfully 💦</h1>');
+});
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`🚀 Heavy Sex Bot started on http://localhost:${PORT}`);
+});
